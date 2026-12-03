@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LEXICON adalah platform edukasi hukum digital untuk mempelajari peraturan, pasal, dan istilah hukum Indonesia dengan penjelasan yang mudah dipahami.">
+  <meta name="theme-color" content="#101B2D">
+  <title>LEXICON — Platform Edukasi Hukum Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#beranda" aria-label="LEXICON Beranda">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>
+          <span class="brand-name">LEXICON</span>
+          <span class="brand-tagline">Legal Knowledge Platform</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka navigasi">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#materi">Materi Hukum</a>
+        <a href="#peraturan">Peraturan</a>
+        <a href="#ensiklopedia">Ensiklopedia</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="section-label">01 — Discover The Law</p>
+          <h1>Memahami Hukum,<br><em>Membangun Kesadaran.</em></h1>
+          <p class="hero-lead">LEXICON adalah perpustakaan pengetahuan hukum digital untuk pelajar, mahasiswa, dan masyarakat umum. Pelajari peraturan, pahami pasal, dan kenali istilah hukum Indonesia melalui penjelasan yang terstruktur dan mudah diakses.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#peraturan">Jelajahi Peraturan</a>
+            <a class="btn btn-outline" href="#materi">Lihat Materi</a>
+          </div>
+          <div class="hero-stats" aria-label="Statistik platform">
+            <div><span class="stat-value" id="stat-regs">15</span><span class="stat-label">Peraturan Kunci</span></div>
+            <div><span class="stat-value">1945–2026</span><span class="stat-label">Rentang Waktu</span></div>
+            <div><span class="stat-value" id="stat-glossary">8</span><span class="stat-label">Istilah Hukum</span></div>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-labelledby="search-title">
+          <h2 id="search-title">Pencarian Hukum</h2>
+          <p>Cari peraturan, nomor undang-undang, atau kata kunci pasal untuk memulai eksplorasi Anda.</p>
+          <form class="search-form" id="hero-search" role="search">
+            <label class="field" for="hero-search-input">
+              <span class="visually-hidden">Kata kunci pencarian</span>
+            </label>
+            <div class="search-field">
+              <input id="hero-search-input" type="search" name="q" placeholder="Contoh: asas legalitas, UU 1/2023, HAM..." autocomplete="off">
+            </div>
+            <button class="btn btn-primary" type="submit">Cari Peraturan</button>
+          </form>
+          <p class="search-note">Pencarian terhubung ke Perpustakaan Peraturan di bawah.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="materi">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">02 — Bidang Kajian</p>
+            <h2 class="section-title">Materi Hukum</h2>
+            <p class="section-desc">Materi pembelajaran disusun berdasarkan bidang hukum untuk membantu Anda memahami fondasi, konteks, dan penerapannya.</p>
+          </div>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="artikel">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">03 — Pembaruan</p>
+            <h2 class="section-title">Artikel &amp; Materi Terbaru</h2>
+          </div>
+        </div>
+        <div class="article-grid" id="article-grid"></div>
+        <div style="margin-top:56px">
+          <p class="section-label">Lintasan Waktu</p>
+          <h3 class="section-title" style="font-size:clamp(1.6rem,2.8vw,2.4rem);margin-bottom:32px;">Perkembangan Hukum 1945–2026</h3>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="peraturan">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">04 — Perpustakaan</p>
+            <h2 class="section-title">Perpustakaan Peraturan</h2>
+            <p class="section-desc">Telusuri peraturan perundang-undangan berdasarkan jenis, tahun, atau kata kunci. Setiap entri mengarah ke penjelasan pasal untuk kebutuhan edukasi.</p>
+          </div>
+        </div>
+
+        <div class="era-filter" id="era-filter" aria-label="Filter era"></div>
+        <form class="filter-bar" id="reg-filter" role="search" aria-label="Filter peraturan">
+          <div class="field">
+            <label for="reg-search">Kata Kunci</label>
+            <input id="reg-search" type="search" placeholder="Cari judul, nomor, pasal, atau subjek...">
+          </div>
+          <div class="field">
+            <label for="reg-type">Jenis Dokumen</label>
+            <select id="reg-type"></select>
+          </div>
+          <div class="field">
+            <label for="reg-year">Tahun</label>
+            <select id="reg-year"></select>
+          </div>
+          <button class="btn btn-primary" type="submit">Filter</button>
+        </form>
+
+        <div class="table-wrap">
+          <table class="reg-table" aria-label="Daftar peraturan">
+            <thead>
+              <tr>
+                <th>Peraturan</th>
+                <th>Jenis</th>
+                <th>Tahun</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="reg-body"></tbody>
+          </table>
+          <div class="empty-state" id="reg-empty" hidden>Tidak ada peraturan yang sesuai dengan filter Anda.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="detail">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">05 — Pembacaan Pasal</p>
+            <h2 class="section-title">Detail Pasal</h2>
+            <p class="section-desc">Teks peraturan asli ditampilkan terpisah dari penjelasan edukatif. Selalu rujuk sumber resmi untuk kebutuhan hukum yang mengikat.</p>
+          </div>
+        </div>
+
+        <div class="detail-layout">
+          <article class="detail-main">
+            <header class="pasal-header">
+              <span class="pasal-kicker" id="pasal-kicker"></span>
+              <h3 id="pasal-title"></h3>
+              <p class="pasal-meta" id="pasal-meta"></p>
+              <div class="small-actions">
+                <button type="button" class="bookmark-btn" id="bookmark-btn">Simpan Pasal</button>
+                <button type="button" class="bookmark-btn" id="mark-read-btn">Tandai Dipelajari</button>
+              </div>
+            </header>
+
+            <div class="pasal-block">
+              <h4>Teks Peraturan Asli</h4>
+              <div class="pasal-original" id="pasal-original"></div>
+            </div>
+
+            <div class="pasal-block">
+              <h4>Penjelasan Edukatif</h4>
+              <div class="pasal-explain" id="pasal-explain"></div>
+            </div>
+
+            <div class="pasal-block">
+              <h4>Contoh Penerapan</h4>
+              <div class="pasal-example" id="pasal-example"></div>
+            </div>
+
+            <div class="pasal-nav">
+              <button type="button" id="pasal-prev">← Pasal Sebelumnya</button>
+              <button type="button" id="pasal-next">Pasal Berikutnya →</button>
+            </div>
+          </article>
+
+          <aside class="detail-aside" aria-label="Metadata peraturan">
+            <div class="aside-card">
+              <h4>Informasi Dokumen</h4>
+              <ul class="aside-list">
+                <li><span class="label">Peraturan</span><span class="value" id="aside-reg"></span></li>
+                <li><span class="label">Nomor</span><span class="value" id="aside-number"></span></li>
+                <li><span class="label">Status</span><span class="value" id="aside-status"></span></li>
+                <li><span class="label">Sumber</span><span class="value" id="aside-source"></span></li>
+              </ul>
+            </div>
+            <div class="aside-card">
+              <h4>Catatan Sumber</h4>
+              <p class="aside-note">Konten ini disajikan untuk tujuan edukasi. Teks "Inti aturan" adalah ringkasan edukatif, bukan pengganti teks resmi lengkap. Verifikasi ke JDIH Nasional, peraturan.bpk.go.id, atau JDIH instansi terkait.</p>
+            </div>
+            <div class="aside-card">
+              <h4>Pasal Tersimpan</h4>
+              <ul class="list-clean" id="bookmark-list"><li class="muted">Belum ada pasal tersimpan.</li></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ensiklopedia">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">06 — Ensiklopedia</p>
+            <h2 class="section-title">Ensiklopedia Hukum</h2>
+            <p class="section-desc">Kamus istilah hukum untuk membantu memahami terminologi yang sering muncul dalam peraturan, persidangan, dan literatur hukum.</p>
+          </div>
+        </div>
+
+        <div class="glossary-layout">
+          <div class="glossary-index">
+            <label class="visually-hidden" for="glossary-search">Cari istilah</label>
+            <input class="glossary-search" id="glossary-search" type="search" placeholder="Cari istilah...">
+            <div class="index-list" id="glossary-index" aria-label="Daftar istilah"></div>
+          </div>
+          <article class="glossary-entry" id="glossary-entry" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="fitur">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <p class="section-label center">07 — Kapabilitas</p>
+            <h2 class="section-title">Fitur Interaktif</h2>
+            <p class="section-desc">Fitur belajar aktif untuk menelusuri, menyimpan, membandingkan, dan menguji pemahaman hukum.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feature-icon">01</div><h3>Legal Search</h3><p>Pencarian peraturan berdasarkan kata kunci, jenis, tahun, dan era.</p></div>
+          <div class="feature-card"><div class="feature-icon">02</div><h3>Article Navigator</h3><p>Navigasi antar-pasal dalam hasil filter yang sedang aktif.</p></div>
+          <div class="feature-card"><div class="feature-icon">03</div><h3>Legal Glossary</h3><p>Kamus istilah hukum dengan pencarian dan istilah terkait.</p></div>
+          <div class="feature-card"><div class="feature-icon">04</div><h3>Legal Timeline</h3><p>Lintasan perkembangan hukum Indonesia dari 1945 sampai 2026.</p></div>
+        </div>
+
+        <div class="feature-panels">
+          <div class="panel-grid">
+            <div class="panel">
+              <h3>Learning Progress <span id="progress-count"></span></h3>
+              <p class="muted">Tandai pasal yang sudah dipelajari. Progres disimpan di browser Anda.</p>
+              <div class="progress-bar"><span id="progress-bar"></span></div>
+              <div class="progress-meta" id="progress-meta"></div>
+              <div class="small-actions"><button class="btn btn-outline-dark btn-sm" type="button" id="reset-progress">Reset Progres</button></div>
+            </div>
+            <div class="panel">
+              <h3>Legal Quiz</h3>
+              <div id="quiz-box"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Compare Regulations</h3>
+            <p class="muted" style="margin-bottom:16px;">Bandingkan dua peraturan/pasal untuk melihat fokus, status, dan inti aturannya secara berdampingan.</p>
+            <div class="compare-selects">
+              <label class="field"><span class="visually-hidden">Peraturan A</span><select id="compare-a"></select></label>
+              <label class="field"><span class="visually-hidden">Peraturan B</span><select id="compare-b"></select></label>
+            </div>
+            <div class="compare-output" id="compare-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="container about-grid">
+        <div>
+          <p class="section-label">08 — Tentang Platform</p>
+          <h2 class="section-title">Pengetahuan Hukum untuk Semua</h2>
+          <p class="section-desc">LEXICON bukan portal jasa hukum. Ia dirancang sebagai ruang belajar yang membantu masyarakat memahami hukum Indonesia dengan cara yang kredibel, terstruktur, dan mudah diakses.</p>
+          <ul class="principle-list">
+            <li>
+              <span class="principle-num">01</span>
+              <div><h4>Akurat &amp; Bersumber</h4><p>Setiap materi membedakan teks peraturan asli dari penjelasan edukatif, dengan rujukan sumber resmi.</p></div>
+            </li>
+            <li>
+              <span class="principle-num">02</span>
+              <div><h4>Mudah Dipahami</h4><p>Bahasa penjelasan disederhanakan tanpa menghilangkan makna hukum yang penting.</p></div>
+            </li>
+            <li>
+              <span class="principle-num">03</span>
+              <div><h4>Terstruktur</h4><p>Navigasi berbasis kategori, jenis peraturan, dan istilah untuk memudahkan eksplorasi.</p></div>
+            </li>
+          </ul>
+        </div>
+        <aside class="about-panel">
+          <p class="quote">Law is not just a rule.<br><span>It is a foundation of society.</span></p>
+          <p>Pelajari, pahami, dan kenali hukum melalui pengetahuan yang mudah diakses. LEXICON menghadirkan pendekatan editorial yang formal dan informatif untuk edukasi hukum digital.</p>
+          <div class="about-sources">
+            <h4>Referensi Sumber Resmi</h4>
+            <ul>
+              <li><a href="https://jdihn.go.id" target="_blank" rel="noopener noreferrer">JDIH Nasional — jdihn.go.id</a></li>
+              <li><a href="https://peraturan.bpk.go.id" target="_blank" rel="noopener noreferrer">Peraturan BPK — peraturan.bpk.go.id</a></li>
+              <li><a href="https://jdih.setneg.go.id" target="_blank" rel="noopener noreferrer">JDIH Sekretariat Negara — jdih.setneg.go.id</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#beranda">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>
+            <span class="brand-name">LEXICON</span>
+            <span class="brand-tagline">Legal Knowledge Platform</span>
+          </span>
+        </a>
+        <p>Platform edukasi hukum digital untuk memahami peraturan perundang-undangan Indonesia secara kredibel dan mudah diakses.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#materi">Materi Hukum</a></li>
+          <li><a href="#peraturan">Peraturan</a></li>
+          <li><a href="#ensiklopedia">Ensiklopedia</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bidang Hukum</h4>
+        <ul>
+          <li><a href="#materi">Hukum Pidana</a></li>
+          <li><a href="#materi">Hukum Perdata</a></li>
+          <li><a href="#materi">Hukum Tata Negara</a></li>
+          <li><a href="#materi">HAM</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Sumber Rujukan</h4>
+        <ul>
+          <li><a href="https://jdihn.go.id" target="_blank" rel="noopener noreferrer">JDIH Nasional</a></li>
+          <li><a href="https://peraturan.bpk.go.id" target="_blank" rel="noopener noreferrer">Peraturan BPK</a></li>
+          <li><a href="https://jdih.setneg.go.id" target="_blank" rel="noopener noreferrer">JDIH Setneg</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 LEXICON. Konten disajikan untuk tujuan edukasi.</span>
+      <span>Verifikasi informasi hukum ke sumber resmi yang berlaku.</span>
+    </div>
+  </footer>
+
+  <style>
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap; border: 0;
+    }
+  </style>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
